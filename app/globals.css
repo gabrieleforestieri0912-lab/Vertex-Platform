@@ -2,129 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Vertex — flat, pulito, moderno. Zero gradienti.
- * Ogni progetto ha un colore solido (solid) preso dal suo sito live.
- * Le superfici restano neutre scure; l'accento è solo una barra + tile + dot.
- */
-:root {
-  --vertex-bg: #0a0a0a;
-  --vertex-bg-raised: #111113;
-  --vertex-surface: #141416;
-  --vertex-surface-elevated: #1a1a1e;
-  --vertex-border: #262628;
-  --vertex-border-strong: #2e2e32;
-
-  --vertex-highlight: #f2f2f3;
-  --vertex-silver: #c8c8cc;
-  --vertex-silver-muted: #8a8a90;
-
-  /* solid accent tokens — usati via CSS vars --accent e --accent-soft */
-  --accent-violet: #7c5cfc;
-  --accent-violet-soft: #a78bfa;
-  --accent-blue: #3b82f6;
-  --accent-blue-soft: #60a5fa;
-  --accent-cyan: #06b6d4;
-  --accent-cyan-soft: #22d3ee;
-  --accent-emerald: #10b981;
-  --accent-emerald-soft: #34d399;
-  --accent-amber: #f59e0b;
-  --accent-amber-soft: #fbbf24;
-  --accent-red: #ef4444;
-  --accent-red-soft: #f87171;
-  --accent-magenta: #ec4899;
-  --accent-magenta-soft: #f472b6;
-  --accent-slate: #64748b;
-  --accent-slate-soft: #94a3b8;
-
-  --metal: #e8e8ea;
-}
-
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #c8c8cc;
+  background: #000;
+  color: #ededed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-/* wordmark pulito — niente gradienti */
-.text-metal {
-  color: #f2f2f3;
-  letter-spacing: -0.03em;
-}
-
-/* card moderna: bordo sottile, angoli 16px, ombra morbida */
-.card-flat {
-  background: var(--vertex-surface);
-  border: 1px solid var(--vertex-border);
-  border-radius: 16px;
-}
-
-/* barra solida superiore (colore progetto) */
-.card-accent-bar {
-  height: 3px;
-  width: 100%;
-  background: var(--accent, var(--accent-violet));
-  border-radius: 16px 16px 0 0;
-}
-
-/* tile icona: quadrato 44px con bg tenue */
-.tile-flat {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-  color: var(--accent);
-}
-
 ::selection {
-  background-color: rgb(124 92 252 / 0.3);
-  color: #f2f2f3;
+  background: #ededed;
+  color: #000;
 }
 
-/* --- animazioni leggere --- */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(0.85); }
-}
-@keyframes shimmer-bar {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
+/* Griglia di sfondo dell'hero, sfumata verso il basso. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
-.animate-float {
-  animation: float-y 6s ease-in-out infinite;
-}
-.animate-pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
+/* Puntinato delle anteprime delle card. */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float,
-  .animate-pulse-dot {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

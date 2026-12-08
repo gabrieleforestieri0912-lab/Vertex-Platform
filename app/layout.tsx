@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { MotionProvider } from "@/components/ui/MotionProvider";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 /**
@@ -14,7 +15,7 @@ const siteUrl =
 
 const title = "Vertex — I progetti indipendenti di Gabriele";
 const description =
-  "Vertex raccoglie i progetti indipendenti di Gabriele: AgentCloud, Curriculuxe, StackUp e altri. Un hub minimale su cosa è live, in beta e in cantiere.";
+  "Tutti i progetti di Gabriele in un posto solo: web app, estensioni Chrome, app desktop e mobile. Cosa è live, in beta e in cantiere.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,9 +43,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it">
-      <body className="bg-vertex-bg font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="it" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="bg-ink font-sans antialiased">
+        {children}
         {/*
          * Telemetria Vercel: attive solo sui deployment Vercel (no-op in
          * locale), senza cookie e senza chiavi da configurare.
