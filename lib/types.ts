@@ -6,6 +6,8 @@ export interface Project {
   slug: string;
   name: string;
   tagline: string;
+  /** Descrizione in inglese, mostrata quando la lingua è EN. */
+  taglineEn: string;
   status: ProjectStatus;
   category: ProjectCategory;
   /** Sito reale (vercel.app) o, se il progetto non ha un sito, la repo GitHub. */

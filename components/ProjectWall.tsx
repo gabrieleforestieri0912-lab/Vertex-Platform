@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects, statusLabel, statusOrder } from "@/data/projects";
+import { projects, statusOrder } from "@/data/projects";
+import { getStatusLabel, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import type { ProjectStatus } from "@/lib/types";
 
@@ -10,12 +11,13 @@ type Filter = ProjectStatus | "all";
 
 export function ProjectWall() {
   const [filter, setFilter] = useState<Filter>("all");
+  const { locale, t } = useLanguage();
 
   const options: { value: Filter; label: string; count: number }[] = [
-    { value: "all", label: "Tutti", count: projects.length },
+    { value: "all", label: t.filterAll, count: projects.length },
     ...statusOrder.map((s) => ({
       value: s,
-      label: statusLabel[s],
+      label: getStatusLabel(s, locale),
       count: projects.filter((p) => p.status === s).length,
     })),
   ];
@@ -27,11 +29,11 @@ export function ProjectWall() {
       <div className="flex flex-col gap-5 border-b border-line px-6 py-10 md:flex-row md:items-end md:justify-between md:px-10">
         <div>
           <h2 id="progetti-title" className="text-3xl font-semibold tracking-tight text-fg md:text-4xl">
-            Progetti
+            {t.projectsTitle}
           </h2>
-          <p className="mt-2 text-fg-muted">Clicca una card per aprire il sito del progetto.</p>
+          <p className="mt-2 text-fg-muted">{t.projectsSubtitle}</p>
         </div>
-        <div role="group" aria-label="Filtra per stato" className="flex flex-wrap gap-1 rounded-lg border border-line bg-ink-100 p-1">
+        <div role="group" aria-label={t.filterLabel} className="flex flex-wrap gap-1 rounded-lg border border-line bg-ink-100 p-1">
           {options.map((o) => (
             <button
               key={o.value}

@@ -1,11 +1,16 @@
-import Image from "next/image";
+"use client";
 
-const links = [
-  { label: "Progetti", href: "#progetti" },
-  { label: "Chi sono", href: "#chi-sono" },
-];
+import Image from "next/image";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/lib/i18n";
 
 export function Header() {
+  const { t } = useLanguage();
+  const links = [
+    { label: t.navProjects, href: "#progetti" },
+    { label: t.navAbout, href: "#chi-sono" },
+  ];
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-black/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between border-x border-line px-6 md:px-10">
@@ -13,7 +18,7 @@ export function Header() {
           <Image src="/vertex.png" alt="" width={28} height={28} className="rounded-md" priority />
           <span className="text-[17px] font-semibold tracking-tight text-fg">Vertex</span>
         </a>
-        <nav aria-label="Principale" className="flex items-center gap-1">
+        <nav aria-label={t.navMain} className="flex items-center gap-1">
           {links.map((l) => (
             <a
               key={l.href}
@@ -23,6 +28,9 @@ export function Header() {
               {l.label}
             </a>
           ))}
+          <div className="ml-1">
+            <LanguageSwitcher />
+          </div>
           <a
             href="https://github.com/gabrieleforestieri0912-lab"
             target="_blank"

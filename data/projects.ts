@@ -13,9 +13,11 @@ export const projects: Project[] = [
     name: "AgentCloud",
     tagline:
       "Piattaforma di agenti AI per aziende: marketplace di agenti pronti al lancio, chat in streaming, CLI, app desktop, mobile ed estensione.",
+    taglineEn:
+      "AI agent platform for businesses: a marketplace of launch-ready agents, streaming chat, CLI, desktop, mobile and extension.",
     status: "beta",
     category: "Web app",
-    url: "https://agentcloud.vercel.app",
+    url: "https://agentcloud.agency",
     logo: "/logos/agentcloud.png",
     accent: "#2E9BF7",
     stack: "Next.js",
@@ -26,6 +28,8 @@ export const projects: Project[] = [
     name: "Curriculuxe",
     tagline:
       "Crea, ottimizza e monitora il curriculum con l'AI: analisi ATS, versioni per ogni offerta e cover letter.",
+    taglineEn:
+      "Create, optimize and track your resume with AI: ATS analysis, a version for every job post and cover letters.",
     status: "live",
     category: "Web app",
     url: "https://curriculuxe.vercel.app",
@@ -38,6 +42,8 @@ export const projects: Project[] = [
     name: "InFolders",
     tagline:
       "Organizza le chat di ChatGPT, Gemini, Claude e Perplexity in cartelle annidate, con bookmark, prompt e sync cloud.",
+    taglineEn:
+      "Organize ChatGPT, Gemini, Claude and Perplexity chats into nested folders, with bookmarks, prompts and cloud sync.",
     status: "live",
     category: "Estensione",
     url: "https://infolders.vercel.app",
@@ -50,6 +56,8 @@ export const projects: Project[] = [
     name: "VoiceFlow",
     tagline:
       "Dettatura push-to-talk per Windows: tieni premuto Ctrl+Spazio, parla, rilascia. Il testo compare dove stai scrivendo.",
+    taglineEn:
+      "Push-to-talk dictation for Windows: hold Ctrl+Space, speak, release. The text appears wherever you're typing.",
     status: "live",
     category: "Desktop",
     url: "https://voiceflow-flax.vercel.app",
@@ -62,6 +70,8 @@ export const projects: Project[] = [
     name: "CaptionBoost",
     tagline:
       "Sottotitoli AI su YouTube in tempo reale: traduzione istantanea, stile personalizzabile, privacy prima di tutto.",
+    taglineEn:
+      "Real-time AI subtitles on YouTube: instant translation, custom styling, privacy first.",
     status: "live",
     category: "Estensione",
     url: "https://captionboost.vercel.app",
@@ -74,6 +84,8 @@ export const projects: Project[] = [
     name: "Resumari",
     tagline:
       "Trascrizioni, riassunti e chat AI dai video YouTube, con estensione Chrome, server MCP e API pubblica.",
+    taglineEn:
+      "Transcripts, summaries and AI chat from YouTube videos, with a Chrome extension, MCP server and public API.",
     status: "live",
     category: "Web app",
     url: "https://resumari.vercel.app",
@@ -86,6 +98,8 @@ export const projects: Project[] = [
     name: "Semplycode",
     tagline:
       "Il co-pilota che spiega il codice: scompone la logica, trova i bug e insegna pattern migliori.",
+    taglineEn:
+      "The co-pilot that explains code: breaks down the logic, finds bugs and teaches better patterns.",
     status: "live",
     category: "Web app",
     url: "https://semplycode.vercel.app",
@@ -98,6 +112,8 @@ export const projects: Project[] = [
     name: "Maxthenics",
     tagline:
       "Programmi di calisthenics su misura, tracking dei progressi e coaching 1:1 per sbloccare Front Lever e Planche.",
+    taglineEn:
+      "Tailored calisthenics programs, progress tracking and 1:1 coaching to unlock the Front Lever and Planche.",
     status: "live",
     category: "Web app",
     url: "https://maxthenics.vercel.app",
@@ -110,6 +126,8 @@ export const projects: Project[] = [
     name: "Taskly",
     tagline:
       "Task, obiettivi, note e documenti con backlink in un unico workspace, con assistente AI. Web e desktop.",
+    taglineEn:
+      "Tasks, goals, notes and docs with backlinks in one workspace, with an AI assistant. Web and desktop.",
     status: "beta",
     category: "Web app",
     url: "https://taskly-productivity.vercel.app",
@@ -122,6 +140,8 @@ export const projects: Project[] = [
     name: "StackUp",
     tagline:
       "Impara a programmare con corsi, guide e percorsi di carriera, con dashboard dei progressi e certificati.",
+    taglineEn:
+      "Learn to code with courses, guides and career paths, with a progress dashboard and certificates.",
     status: "beta",
     category: "Web app",
     url: "https://stackup-room.vercel.app",
@@ -134,6 +154,8 @@ export const projects: Project[] = [
     name: "Reskill",
     tagline:
       "Trasforma pagine web, video, PDF e post in Skill AI in Markdown, pronte per Cursor, Claude, ChatGPT e Copilot.",
+    taglineEn:
+      "Turn web pages, videos, PDFs and posts into Markdown AI Skills, ready for Cursor, Claude, ChatGPT and Copilot.",
     status: "beta",
     category: "Web app",
     url: "https://reskill-skill.vercel.app",
@@ -146,6 +168,8 @@ export const projects: Project[] = [
     name: "Nexyflow",
     tagline:
       "Analisi social con l'AI per Instagram, TikTok e YouTube: metriche, competitor e strategie di crescita.",
+    taglineEn:
+      "AI social analytics for Instagram, TikTok and YouTube: metrics, competitors and growth strategies.",
     status: "beta",
     category: "Web app",
     url: "https://nexyflow.vercel.app",
@@ -158,6 +182,8 @@ export const projects: Project[] = [
     name: "S.A.V.I.A",
     tagline:
       "Assistente AI desktop con HUD in stile sci-fi: multi-provider, controllo vocale e comandi di sistema.",
+    taglineEn:
+      "Desktop AI assistant with a sci-fi HUD: multi-provider, voice control and system commands.",
     status: "beta",
     category: "Desktop",
     url: `${GH}/S.A.V.I.A`,
@@ -170,6 +196,8 @@ export const projects: Project[] = [
     name: "OmniHabit",
     tagline:
       "Abitudini che durano, un passo al giorno, con OmniMind: il coach AI che ti propone piani su misura.",
+    taglineEn:
+      "Habits that last, one step a day, with OmniMind: the AI coach that builds plans around you.",
     status: "beta",
     category: "Mobile",
     url: `${GH}/OmniHabit`,
@@ -182,6 +210,8 @@ export const projects: Project[] = [
     name: "Mind Project",
     tagline:
       "Coaching sulla mentalità e programmi di calisthenics: cambiare abitudini partendo dalla testa.",
+    taglineEn:
+      "Mindset coaching and calisthenics programs: changing habits starting from your head.",
     status: "building",
     category: "Web app",
     url: "https://mind-prjct.vercel.app",
@@ -194,6 +224,8 @@ export const projects: Project[] = [
     name: "Videospot",
     tagline:
       "L'audio di YouTube in background, anche a schermo bloccato: playlist, preferiti, timer e Android Auto.",
+    taglineEn:
+      "YouTube audio in the background, even with the screen locked: playlists, favorites, sleep timer and Android Auto.",
     status: "building",
     category: "Mobile",
     url: `${GH}/Videospot`,
@@ -206,6 +238,8 @@ export const projects: Project[] = [
     name: "Macrox",
     tagline:
       "Conta calorie con l'AI: descrivi cosa hai mangiato e Macrox calcola calorie e macro, con diario e streak.",
+    taglineEn:
+      "AI calorie counter: describe what you ate and Macrox works out calories and macros, with a food diary and streaks.",
     status: "building",
     category: "Mobile",
     url: `${GH}/Macrox`,
@@ -214,12 +248,6 @@ export const projects: Project[] = [
     stack: "Flutter",
   },
 ];
-
-export const statusLabel: Record<ProjectStatus, string> = {
-  live: "Live",
-  beta: "Beta",
-  building: "In sviluppo",
-};
 
 export const statusOrder: ProjectStatus[] = ["live", "beta", "building"];
 

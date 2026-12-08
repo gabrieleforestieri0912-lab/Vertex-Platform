@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 /**
@@ -45,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="it" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="bg-ink font-sans antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         {/*
          * Telemetria Vercel: attive solo sui deployment Vercel (no-op in
          * locale), senza cookie e senza chiavi da configurare.
