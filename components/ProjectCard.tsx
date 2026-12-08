@@ -23,10 +23,17 @@ function prettyUrl(url: string) {
  * reale del progetto. L'identità del progetto arriva dal suo logo e dal suo
  * colore firma, usato solo come bagliore discreto nell'anteprima.
  */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const { locale, t } = useLanguage();
   const isRepo = project.url.includes("github.com");
   const featured = project.featured;
+
+  // Lo spotlight segue il cursore: aggiorna due variabili CSS, niente re-render.
+  function onMove(e: React.MouseEvent<HTMLAnchorElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }
 
   return (
     <a
@@ -34,18 +41,40 @@ export function ProjectCard({ project }: { project: Project }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={isRepo ? t.openRepo(project.name) : t.openSite(project.name)}
-      style={{ ["--accent" as string]: project.accent }}
+      onMouseMove={onMove}
+      style={{ ["--accent" as string]: project.accent, animationDelay: `${Math.min(index, 10) * 55}ms` }}
       className={cn(
-        "group relative flex flex-col bg-ink outline-none transition-colors duration-200 hover:bg-ink-100 focus-visible:bg-ink-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fg",
+        "card-enter group relative isolate flex flex-col overflow-hidden bg-ink outline-none transition-colors duration-300 hover:bg-ink-100 focus-visible:bg-ink-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fg",
         featured && "md:col-span-2",
       )}
     >
+      {/* Spotlight color firma sotto il cursore */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%)",
+        }}
+      />
+      {/* Filo luminoso in alto */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+        style={{ background: "linear-gradient(90deg, transparent, var(--accent), transparent)" }}
+      />
+
       {/* Anteprima */}
-      <div className={cn("relative m-3 mb-0 overflow-hidden rounded-lg border border-line bg-ink-100", featured ? "aspect-[16/7.6]" : "aspect-[16/10]")}>
-        <div aria-hidden className="dot-grid absolute inset-0" />
+      <div
+        className={cn(
+          "relative m-3 mb-0 overflow-hidden rounded-lg border border-line bg-ink-100 transition-[border-color,box-shadow] duration-300 group-hover:border-[color-mix(in_srgb,var(--accent)_45%,transparent)] group-hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_20%,transparent),0_20px_60px_-25px_var(--accent)]",
+          featured ? "aspect-[16/7.6]" : "aspect-[16/10]",
+        )}
+      >
+        <div aria-hidden className="dot-grid absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110" />
         <div
           aria-hidden
-          className="absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+          className="absolute inset-0 opacity-50 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
               "radial-gradient(60% 70% at 50% 100%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%)",
@@ -55,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="absolute inset-0 grid place-items-center">
           <div
             className={cn(
-              "grid place-items-center rounded-2xl border border-line-strong bg-black/60 shadow-[0_8px_40px_-8px_var(--accent)] backdrop-blur transition-transform duration-300 group-hover:-translate-y-1",
+              "grid place-items-center rounded-2xl border border-line-strong bg-black/60 shadow-[0_8px_40px_-8px_var(--accent)] backdrop-blur transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.07] group-hover:shadow-[0_16px_60px_-6px_var(--accent)]",
               featured ? "h-28 w-28" : "h-20 w-20",
             )}
           >
@@ -69,8 +98,8 @@ export function ProjectCard({ project }: { project: Project }) {
             />
           </div>
         </div>
-        <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border border-line bg-black/60 text-fg-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-          <ArrowUpRight className="h-4 w-4" />
+        <span className="absolute right-3 top-3 grid h-8 w-8 translate-y-1 place-items-center rounded-full border border-line bg-black/60 text-fg opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
         </span>
       </div>
 

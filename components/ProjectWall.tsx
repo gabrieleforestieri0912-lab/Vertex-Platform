@@ -41,8 +41,8 @@ export function ProjectWall() {
               aria-pressed={filter === o.value}
               onClick={() => setFilter(o.value)}
               className={cn(
-                "h-8 rounded-md px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg",
-                filter === o.value ? "bg-ink-300 text-fg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" : "text-fg-muted hover:text-fg",
+                "h-8 rounded-md px-3 text-sm transition-all duration-200 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg",
+                filter === o.value ? "bg-ink-300 text-fg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" : "text-fg-muted hover:bg-ink-200 hover:text-fg",
               )}
             >
               {o.label} <span className="tabular-nums text-fg-subtle">{o.count}</span>
@@ -53,8 +53,8 @@ export function ProjectWall() {
 
       {/* gap-px su sfondo "line": i bordi tra le card sono il fondo che traspare */}
       <div className="grid grid-cols-1 gap-px bg-line md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {visible.map((project, i) => (
+          <ProjectCard key={`${filter}-${project.slug}`} project={project} index={i} />
         ))}
         {/* riempie l'ultima riga così la griglia resta chiusa */}
         {Array.from({ length: (3 - (visible.reduce((n, p) => n + (p.featured ? 2 : 1), 0) % 3)) % 3 }).map((_, i) => (

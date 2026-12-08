@@ -40,7 +40,7 @@ export function About() {
         <h3 className="mt-10 text-sm font-medium text-fg">{t.aboutStackTitle}</h3>
         <ul className="mt-4 flex flex-wrap gap-2">
           {stack.map((s) => (
-            <li key={s} className="rounded-md border border-line bg-ink-100 px-2.5 py-1 text-[13px] text-fg-muted">
+            <li key={s} className="rounded-md border border-line bg-ink-100 px-2.5 py-1 text-[13px] text-fg-muted transition-colors duration-200 hover:border-line-strong hover:text-fg">
               {s}
             </li>
           ))}

@@ -23,7 +23,7 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              className="hidden h-9 items-center rounded-md px-3 text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg sm:inline-flex"
+              className="hidden h-9 items-center rounded-md px-3 text-sm text-fg-muted transition-colors hover:bg-ink-300 hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg sm:inline-flex"
             >
               {l.label}
             </a>
@@ -35,7 +35,7 @@ export function Header() {
             href="https://github.com/gabrieleforestieri0912-lab"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 inline-flex h-9 items-center rounded-full bg-fg px-4 text-sm font-medium text-black transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+            className="ml-2 inline-flex h-9 items-center rounded-full bg-fg px-4 text-sm font-medium text-black transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
           >
             GitHub
           </a>

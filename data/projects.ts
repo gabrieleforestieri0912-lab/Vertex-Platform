@@ -178,20 +178,6 @@ export const projects: Project[] = [
     stack: "Next.js",
   },
   {
-    slug: "savia",
-    name: "S.A.V.I.A",
-    tagline:
-      "Assistente AI desktop con HUD in stile sci-fi: multi-provider, controllo vocale e comandi di sistema.",
-    taglineEn:
-      "Desktop AI assistant with a sci-fi HUD: multi-provider, voice control and system commands.",
-    status: "beta",
-    category: "Desktop",
-    url: `${GH}/S.A.V.I.A`,
-    logo: "/logos/savia.png",
-    accent: "#22D3EE",
-    stack: "Electron",
-  },
-  {
     slug: "omnihabit",
     name: "OmniHabit",
     tagline:
