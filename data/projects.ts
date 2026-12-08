@@ -1,240 +1,256 @@
-import type { Project, ProjectCategory, ProjectStatus } from "@/lib/types";
+import type { Project, ProjectStatus } from "@/lib/types";
+
+const GH = "https://github.com/gabrieleforestieri0912-lab";
 
 /**
- * Vertex — collezione completa. Ogni card ha logo reale (da /public/logos) quando disponibile,
- * altrimenti tile con icona lucide. Descrizioni prese dai README reali dei progetti.
- * Colori flat solidi (no gradienti) dal sito live.
- *
- * - `url`: link principale (sito live se pubblicato, altrimenti repo GitHub).
- * - `githubUrl`: repository GitHub, mostrato come icona secondaria sulle card.
- * - `tagline` (IT) / `taglineEn` (EN): descrizione nelle due lingue del sito.
+ * Tutti i progetti di Vertex. Descrizioni dai README, URL dai config
+ * Vercel / README di ogni progetto, accento dai rispettivi globals.css.
+ * L'ordine dell'array è l'ordine nella griglia.
  */
 export const projects: Project[] = [
-  // --- live ---
   {
-    name: "Curriculuxe",
-    tagline:
-      "Piattaforma AI per creare, ottimizzare e monitorare il curriculum: analisi ATS, personalizzazione per job description e Career Market, con Groq Llama 3.3 e Stripe.",
-    taglineEn:
-      "AI platform to create, optimize and track your resume: ATS analysis, tailoring to job descriptions and Career Market, powered by Groq Llama 3.3 and Stripe.",
-    status: "live",
-    category: "Education",
-    url: "https://curriculuxe.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Curriculuxe",
-    logo: "/logos/curriculuxe.png",
-    accent: "violet",
-    icon: "GraduationCap",
-  },
-  {
-    name: "InFolders",
-    tagline:
-      "Estensione Chrome che organizza le chat AI (ChatGPT, Gemini, Claude, Perplexity) in cartelle annidate, bookmark, prompt e profili — con sync cloud e backup.",
-    taglineEn:
-      "Chrome extension that organizes AI chats (ChatGPT, Gemini, Claude, Perplexity) into nested folders, bookmarks, prompts and profiles — with cloud sync and backup.",
-    status: "live",
-    category: "Extension",
-    url: "https://infolders.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Infolders",
-    logo: "/logos/infolders.png",
-    accent: "violet",
-    icon: "FolderOpen",
-  },
-  {
-    name: "VoiceFlow",
-    tagline:
-      "Dettatura vocale push-to-talk per Windows: tieni premuto Ctrl+Spazio, parla, rilascia e il testo compare dove stai scrivendo. App desktop + landing Supabase.",
-    taglineEn:
-      "Push-to-talk voice dictation for Windows: hold Ctrl+Space, speak, release and text appears where you're typing. Desktop app + Supabase landing.",
-    status: "live",
-    category: "Desktop",
-    url: "https://voiceflow-flax.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Voiceflow",
-    logo: "/logos/voiceflow.png",
-    accent: "cyan",
-    icon: "Mic",
-  },
-  {
-    name: "CaptionBoost",
-    tagline:
-      "Sottotitoli AI per YouTube in tempo reale: traduzione istantanea, aspetto personalizzabile e privacy-first. Estensione Chrome + Gemini/OpenAI/Groq/Anthropic.",
-    taglineEn:
-      "Real-time AI subtitles for YouTube: instant translation, customizable look and privacy-first. Chrome extension + Gemini/OpenAI/Groq/Anthropic.",
-    status: "live",
-    category: "SaaS",
-    url: "https://captionboost.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/CaptionBoost",
-    logo: "/logos/captionboost.png",
-    accent: "blue",
-    icon: "Captions",
-  },
-  {
-    name: "Resumari",
-    tagline:
-      "Trasforma i video YouTube in trascrizioni, riassunti e chat AI — con estensione Chrome, server MCP, API pubblica e 11 tool gratuiti per creator.",
-    taglineEn:
-      "Turn YouTube videos into transcripts, summaries and AI chat — with Chrome extension, MCP server, public API and 11 free creator tools.",
-    status: "live",
-    category: "SaaS",
-    url: "https://resumari.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Resumari",
-    logo: "/logos/resumari.png",
-    accent: "violet",
-    icon: "ScrollText",
-  },
-  {
-    name: "Semplycode",
-    tagline:
-      "Analizza e spiega il codice con l'AI: scompone la logica, trova bug, insegna pattern migliori. Webapp Next.js + estensione sidepanel su qualsiasi pagina.",
-    taglineEn:
-      "Analyze and explain code with AI: breaks down logic, finds bugs, teaches better patterns. Next.js web app + sidepanel extension on any page.",
-    status: "live",
-    category: "SaaS",
-    url: "https://semplycode.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Semplycode",
-    logo: "/logos/semplycode.png",
-    accent: "emerald",
-    icon: "Braces",
-  },
-  {
-    name: "Maxthenics",
-    tagline:
-      "Piattaforma Calisthenics: programmi scientifici personalizzati, tracking avanzato e coaching 1:1 per sbloccare skill come Front Lever e Planche.",
-    taglineEn:
-      "Calisthenics platform: personalized science-based programs, advanced tracking and 1:1 coaching to unlock skills like Front Lever and Planche.",
-    status: "live",
-    category: "SaaS",
-    url: "https://maxthenics.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Maxthenics",
-    logo: "/logos/maxthenics.png",
-    accent: "red",
-    icon: "Dumbbell",
-  },
-
-  // --- beta ---
-  {
+    slug: "agentcloud",
     name: "AgentCloud",
     tagline:
-      "Piattaforma di agenti AI per aziende: marketplace di agenti pronti al lancio, chat in streaming e billing Stripe con overage. Flagship in waitlist.",
+      "Piattaforma di agenti AI per aziende: marketplace di agenti pronti al lancio, chat in streaming, CLI, app desktop, mobile ed estensione.",
     taglineEn:
-      "AI agent platform for businesses: marketplace of ready-to-launch agents, streaming chat and Stripe billing with overages. Flagship in waitlist.",
+      "AI agent platform for businesses: a marketplace of launch-ready agents, streaming chat, CLI, desktop, mobile and extension.",
     status: "beta",
-    category: "SaaS",
+    category: "Web app",
     url: "https://agentcloud.agency",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/AgentCloud",
     logo: "/logos/agentcloud.png",
-    accent: "blue",
-    icon: "Bot",
+    accent: "#2E9BF7",
+    stack: "Next.js",
     featured: true,
   },
   {
+    slug: "curriculuxe",
+    name: "Curriculuxe",
+    tagline:
+      "Crea, ottimizza e monitora il curriculum con l'AI: analisi ATS, versioni per ogni offerta e cover letter.",
+    taglineEn:
+      "Create, optimize and track your resume with AI: ATS analysis, a version for every job post and cover letters.",
+    status: "live",
+    category: "Web app",
+    url: "https://curriculuxe.vercel.app",
+    logo: "/logos/curriculuxe.png",
+    accent: "#E879F9",
+    stack: "Next.js",
+  },
+  {
+    slug: "infolders",
+    name: "InFolders",
+    tagline:
+      "Organizza le chat di ChatGPT, Gemini, Claude e Perplexity in cartelle annidate, con bookmark, prompt e sync cloud.",
+    taglineEn:
+      "Organize ChatGPT, Gemini, Claude and Perplexity chats into nested folders, with bookmarks, prompts and cloud sync.",
+    status: "live",
+    category: "Estensione",
+    url: "https://infolders.vercel.app",
+    logo: "/logos/infolders.png",
+    accent: "#A855F7",
+    stack: "Chrome MV3",
+  },
+  {
+    slug: "voiceflow",
+    name: "VoiceFlow",
+    tagline:
+      "Dettatura push-to-talk per Windows: tieni premuto Ctrl+Spazio, parla, rilascia. Il testo compare dove stai scrivendo.",
+    taglineEn:
+      "Push-to-talk dictation for Windows: hold Ctrl+Space, speak, release. The text appears wherever you're typing.",
+    status: "live",
+    category: "Desktop",
+    url: "https://voiceflow-flax.vercel.app",
+    logo: "/logos/voiceflow.png",
+    accent: "#5EEAD4",
+    stack: "Electron",
+  },
+  {
+    slug: "captionboost",
+    name: "CaptionBoost",
+    tagline:
+      "Sottotitoli AI su YouTube in tempo reale: traduzione istantanea, stile personalizzabile, privacy prima di tutto.",
+    taglineEn:
+      "Real-time AI subtitles on YouTube: instant translation, custom styling, privacy first.",
+    status: "live",
+    category: "Estensione",
+    url: "https://captionboost.vercel.app",
+    logo: "/logos/captionboost.png",
+    accent: "#4C94FF",
+    stack: "Chrome MV3",
+  },
+  {
+    slug: "resumari",
+    name: "Resumari",
+    tagline:
+      "Trascrizioni, riassunti e chat AI dai video YouTube, con estensione Chrome, server MCP e API pubblica.",
+    taglineEn:
+      "Transcripts, summaries and AI chat from YouTube videos, with a Chrome extension, MCP server and public API.",
+    status: "live",
+    category: "Web app",
+    url: "https://resumari.vercel.app",
+    logo: "/logos/resumari.png",
+    accent: "#7B2FF7",
+    stack: "Next.js",
+  },
+  {
+    slug: "semplycode",
+    name: "Semplycode",
+    tagline:
+      "Il co-pilota che spiega il codice: scompone la logica, trova i bug e insegna pattern migliori.",
+    taglineEn:
+      "The co-pilot that explains code: breaks down the logic, finds bugs and teaches better patterns.",
+    status: "live",
+    category: "Web app",
+    url: "https://semplycode.vercel.app",
+    logo: "/logos/semplycode.png",
+    accent: "#10B981",
+    stack: "Next.js",
+  },
+  {
+    slug: "maxthenics",
+    name: "Maxthenics",
+    tagline:
+      "Programmi di calisthenics su misura, tracking dei progressi e coaching 1:1 per sbloccare Front Lever e Planche.",
+    taglineEn:
+      "Tailored calisthenics programs, progress tracking and 1:1 coaching to unlock the Front Lever and Planche.",
+    status: "live",
+    category: "Web app",
+    url: "https://maxthenics.vercel.app",
+    logo: "/logos/maxthenics.png",
+    accent: "#DC2626",
+    stack: "Next.js",
+  },
+  {
+    slug: "taskly",
     name: "Taskly",
     tagline:
-      "Hub di produttività: task, obiettivi, note, documenti con backlink, workspace e AI. Web + app desktop Electron, Supabase e Stripe.",
+      "Task, obiettivi, note e documenti con backlink in un unico workspace, con assistente AI. Web e desktop.",
     taglineEn:
-      "Productivity hub: tasks, goals, notes, backlinked docs, workspaces and AI. Web + Electron desktop app, Supabase and Stripe.",
+      "Tasks, goals, notes and docs with backlinks in one workspace, with an AI assistant. Web and desktop.",
     status: "beta",
-    category: "SaaS",
-    url: "https://github.com/gabrieleforestieri0912-lab/Taskly",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Taskly",
+    category: "Web app",
+    url: "https://taskly-productivity.vercel.app",
     logo: "/logos/taskly.png",
-    accent: "amber",
-    icon: "ListChecks",
+    accent: "#7B39FC",
+    stack: "Next.js",
   },
   {
+    slug: "stackup",
     name: "StackUp",
     tagline:
-      "Impara a programmare con corsi a pagamento, guide, percorsi di carriera, dashboard utente e certificati. Next.js 16 + Supabase + Stripe.",
+      "Impara a programmare con corsi, guide e percorsi di carriera, con dashboard dei progressi e certificati.",
     taglineEn:
-      "Learn to code with paid courses, guides, career paths, user dashboard and certificates. Next.js 16 + Supabase + Stripe.",
+      "Learn to code with courses, guides and career paths, with a progress dashboard and certificates.",
     status: "beta",
-    category: "Education",
-    url: "https://github.com/gabrieleforestieri0912-lab/Stackup-Room",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Stackup-Room",
+    category: "Web app",
+    url: "https://stackup-room.vercel.app",
     logo: "/logos/stackup.png",
-    accent: "slate",
-    icon: "Rocket",
+    accent: "#4DE0C9",
+    stack: "Next.js",
   },
   {
-    name: "StackUp",
+    slug: "reskill",
+    name: "Reskill",
     tagline:
-      "Genera Skill AI (file Markdown) da web, YouTube, PDF e social — pronte per Cursor, Claude, ChatGPT e Copilot. Tailwind + Supabase + Stripe.",
+      "Trasforma pagine web, video, PDF e post in Skill AI in Markdown, pronte per Cursor, Claude, ChatGPT e Copilot.",
     taglineEn:
-      "Generate AI Skills (Markdown files) from web, YouTube, PDFs and social — ready for Cursor, Claude, ChatGPT and Copilot. Tailwind + Supabase + Stripe.",
+      "Turn web pages, videos, PDFs and posts into Markdown AI Skills, ready for Cursor, Claude, ChatGPT and Copilot.",
     status: "beta",
-    category: "SaaS",
+    category: "Web app",
     url: "https://reskill-skill.vercel.app",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Reskill",
     logo: "/logos/reskill.png",
-    accent: "cyan",
-    icon: "Wand2",
+    accent: "#7FA3C9",
+    stack: "Next.js",
   },
-
-  // --- building ---
   {
-    name: "Mind-Project",
+    slug: "nexyflow",
+    name: "Nexyflow",
     tagline:
-      "Coaching mindset + programmi Calisthenics: trasforma la tua vita attraverso mentalità e azioni. Mind Project — Stripe, Supabase e coaching online.",
+      "Analisi social con l'AI per Instagram, TikTok e YouTube: metriche, competitor e strategie di crescita.",
     taglineEn:
-      "Mindset coaching + Calisthenics programs: transform your life through mindset and action. Mind Project — Stripe, Supabase and online coaching.",
-    status: "building",
-    category: "SaaS",
-    url: "https://github.com/gabrieleforestieri0912-lab/Mind-Project",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/Mind-Project",
-    logo: "/logos/mind-project.png",
-    accent: "slate",
-    icon: "Brain",
+      "AI social analytics for Instagram, TikTok and YouTube: metrics, competitors and growth strategies.",
+    status: "beta",
+    category: "Web app",
+    url: "https://nexyflow.vercel.app",
+    logo: "/logos/nexyflow.png",
+    accent: "#E4405F",
+    stack: "Next.js",
   },
   {
-    name: "AlphaPrjct",
-    tagline: "Progetto statico con pagine HTML (Homepage, Courses, Services) — in definizione.",
-    taglineEn: "Static project with HTML pages (Homepage, Courses, Services) — in definition.",
+    slug: "savia",
+    name: "S.A.V.I.A",
+    tagline:
+      "Assistente AI desktop con HUD in stile sci-fi: multi-provider, controllo vocale e comandi di sistema.",
+    taglineEn:
+      "Desktop AI assistant with a sci-fi HUD: multi-provider, voice control and system commands.",
+    status: "beta",
+    category: "Desktop",
+    url: `${GH}/S.A.V.I.A`,
+    logo: "/logos/savia.png",
+    accent: "#22D3EE",
+    stack: "Electron",
+  },
+  {
+    slug: "omnihabit",
+    name: "OmniHabit",
+    tagline:
+      "Abitudini che durano, un passo al giorno, con OmniMind: il coach AI che ti propone piani su misura.",
+    taglineEn:
+      "Habits that last, one step a day, with OmniMind: the AI coach that builds plans around you.",
+    status: "beta",
+    category: "Mobile",
+    url: `${GH}/OmniHabit`,
+    logo: "/logos/omnihabit.png",
+    accent: "#8B5CF6",
+    stack: "Flutter",
+  },
+  {
+    slug: "mind-project",
+    name: "Mind Project",
+    tagline:
+      "Coaching sulla mentalità e programmi di calisthenics: cambiare abitudini partendo dalla testa.",
+    taglineEn:
+      "Mindset coaching and calisthenics programs: changing habits starting from your head.",
     status: "building",
-    category: "SaaS",
-    url: "https://github.com/gabrieleforestieri0912-lab/AlphaPrjct",
-    githubUrl: "https://github.com/gabrieleforestieri0912-lab/AlphaPrjct",
-    accent: "slate",
-    icon: "FileText",
+    category: "Web app",
+    url: "https://mind-prjct.vercel.app",
+    logo: "/logos/mind-project.png",
+    accent: "#FFB400",
+    stack: "Next.js",
+  },
+  {
+    slug: "videospot",
+    name: "Videospot",
+    tagline:
+      "L'audio di YouTube in background, anche a schermo bloccato: playlist, preferiti, timer e Android Auto.",
+    taglineEn:
+      "YouTube audio in the background, even with the screen locked: playlists, favorites, sleep timer and Android Auto.",
+    status: "building",
+    category: "Mobile",
+    url: `${GH}/Videospot`,
+    logo: "/logos/videospot.png",
+    accent: "#7400FF",
+    stack: "Flutter",
+  },
+  {
+    slug: "macrox",
+    name: "Macrox",
+    tagline:
+      "Conta calorie con l'AI: descrivi cosa hai mangiato e Macrox calcola calorie e macro, con diario e streak.",
+    taglineEn:
+      "AI calorie counter: describe what you ate and Macrox works out calories and macros, with a food diary and streaks.",
+    status: "building",
+    category: "Mobile",
+    url: `${GH}/Macrox`,
+    logo: "/logos/macrox.png",
+    accent: "#6C63FF",
+    stack: "Flutter",
   },
 ];
 
-export function getProjectsByCategory(category: ProjectCategory): Project[] {
-  return projects.filter((p) => p.category === category);
+export const statusOrder: ProjectStatus[] = ["live", "beta", "building"];
+
+export function countByStatus(status: ProjectStatus) {
+  return projects.filter((p) => p.status === status).length;
 }
-
-export function getProjectsByStatus(status: ProjectStatus): Project[] {
-  return projects.filter((p) => p.status === status);
-}
-
-export function getFeaturedProject(): Project | undefined {
-  const featured = projects.filter((p) => p.featured === true);
-  if (featured.length > 1 && process.env.NODE_ENV !== "production") {
-    console.warn(
-      `[data/projects] ${featured.length} progetti con featured: true — attesi al più uno:`,
-      featured.map((p) => p.name).join(", "),
-    );
-  }
-  return featured[0];
-}
-
-export const countByStatus: Record<ProjectStatus, number> = {
-  live: getProjectsByStatus("live").length,
-  beta: getProjectsByStatus("beta").length,
-  building: getProjectsByStatus("building").length,
-  paused: getProjectsByStatus("paused").length,
-};
-
-export const countByCategory: Record<ProjectCategory, number> = projects.reduce(
-  (acc, p) => {
-    acc[p.category] += 1;
-    return acc;
-  },
-  {
-    SaaS: 0,
-    Mobile: 0,
-    Desktop: 0,
-    Extension: 0,
-    Education: 0,
-  } as Record<ProjectCategory, number>,
-);
-
-export const totalProjects = projects.length;

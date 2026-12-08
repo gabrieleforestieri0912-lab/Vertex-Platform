@@ -23,9 +23,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A0A0A",
+          backgroundColor: "#000000",
           padding: "80px",
-          borderTop: "6px solid #8B5CF6",
+          borderTop: "1px solid #333333",
         }}
       >
         <div
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
             fontSize: 26,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: "#A78BFA",
+            color: "#A1A1A1",
           }}
         >
           Progetti indipendenti
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
               fontSize: 140,
               fontWeight: 600,
               letterSpacing: -4,
-              color: "#E8E8E8",
+              color: "#EDEDED",
             }}
           >
             Vertex
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             style={{
               marginTop: 24,
               fontSize: 34,
-              color: "#8A8A8A",
+              color: "#A1A1A1",
             }}
           >
             Cosa è live, in beta e in cantiere.

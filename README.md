@@ -12,99 +12,30 @@ Niente CMS, niente database, niente API: i progetti sono hardcoded in
 - Tailwind CSS (design token in `tailwind.config.ts`)
 - Nessuna dipendenza esterna oltre a Next/React/Tailwind
 
-## Palette
+## Design
 
-Base scura (`vertex.*`) + **un solo accento** (`accent.*`), tarato per contrasto AA
-su `vertex.bg`:
-
-| Token | Valore | Uso | Contrasto su `#0A0A0A` |
-| --- | --- | --- | --- |
-| `accent` | `#8B5CF6` | bordi, icone, glow, monogrammi | 4.6:1 (UI: min 3:1) |
-| `accent-soft` | `#A78BFA` | testo, link, etichette | 7.2:1 (testo: min 4.5:1) |
-| `accent-deep` | `#6D28D9` | riempimenti con testo bianco | 7.1:1 |
-
-Per cambiare accento basta aggiornare i tre valori in `tailwind.config.ts`: niente
-colori hardcoded nei componenti (l'unica eccezione e' `::selection` in
-`app/globals.css` e il bordo dell'immagine OG).
-
-## Avvio in locale
-
-```bash
-npm install
-npm run dev
-```
-
-Apri https://vertex-startup.vercel.app (prod) o in locale http://localhost:3000 dopo `npm run dev`.
-
-```bash
-npm run build   # build di produzione
-npm run lint    # ESLint
-```
+Stile Vercel/Next.js: fondo nero, font Geist (pacchetto `geist`), bordi
+sottili al 10% di bianco, cornice centrale con bordi laterali e griglia di
+card separate da linee di 1px. Ogni card porta l'identità del progetto con il
+suo logo reale e il suo colore firma (campo `accent`, usato solo come
+bagliore nell'anteprima). Tutta la card è un link al sito reale del progetto
+(vercel.app) o, se non ha un sito, alla repo GitHub.
 
 ## Come aggiungere un progetto
 
-Apri `data/projects.ts` e aggiungi una voce all'array `projects`:
-
-```ts
-{
-  name: "NomeProgetto",
-  tagline: "Una riga, concreta. Niente marketing fluff.",
-  status: "building", // "live" | "beta" | "building" | "paused"
-  category: "SaaS",   // "SaaS" | "Mobile" | "Education"
-  url: "https://esempio.com",
-}
-```
-
-Regole:
-
-- `status` e `category` sono union type definite in `lib/types.ts`: se scrivi un
-  valore non previsto, la build TypeScript fallisce (voluto).
-- Nuova categoria o nuovo stato? Aggiungilo **prima** in `lib/types.ts` e poi
-  aggiungi la relativa voce nelle mappe `statusLabels` / `statusStyles` /
-  `statusDotStyles` in `components/ProjectCard.tsx`.
-- `url` è il link esterno al prodotto o alla waitlist: la card lo apre in una
-  nuova tab (`target="_blank" rel="noopener noreferrer"`).
-- `logo` (opzionale) è il path pubblico del logo, es. `/logos/agentcloud.png`.
-  Senza questo campo la card mostra un monogramma col colore accento. Vedi
-  `public/logos/README.md` per formato e convenzioni.
-- L'ordine nell'array è l'ordine di visualizzazione nella griglia.
-- Lo stato è comunicato con opacità/peso, non con colori semantici: la palette
-  resta monocromatica.
-- La griglia è 1 colonna su mobile, 2 da `sm`, 3 da `lg`.
+Aggiungi una voce in `data/projects.ts` (nome, tagline, stato, categoria, url,
+logo in `public/logos/`, `accent`, `stack`). Fine.
 
 ## Struttura
 
 ```
-app/
-  layout.tsx            # font, sfondo vertex.bg, metadata + OG
-  page.tsx              # Hero + ProjectGrid + About + Footer (unica pagina)
-  opengraph-image.tsx   # OG image 1200x630 generata a build time (placeholder)
+app/                  layout (font), pagina, OG image
 components/
-  Hero.tsx              # nome, claim, CTA, logo Vertex (public/vertex.png)
-  ProjectGrid.tsx       # griglia responsive
-  ProjectCard.tsx       # logo/monogramma, nome, tagline, badge, link esterno
-  About.tsx             # sezione "a 360" (blocchi da compilare)
-  Footer.tsx            # contatti/social (href "#" da sostituire)
-data/
-  projects.ts           # elenco progetti
-lib/
-  types.ts              # tipo Project, ProjectStatus, ProjectCategory
-public/
-  vertex.png            # logo Vertex, usato nella hero
-  logos/                # loghi dei singoli progetti (vedi README dentro)
+  Header, Hero, ProjectWall (filtro per stato + griglia), ProjectCard, About, Footer
+data/projects.ts      elenco progetti
+lib/                  types, cn
+public/logos/         loghi dei progetti
 ```
-
-## Contenuti da finalizzare
-
-- Sezione "a 360" in `components/About.tsx`: riempi l'oggetto `about`
-  (`intro`, `focus`, `stack`, `facts`). I campi vuoti mostrano un box tratteggiato
-  "da compilare": nessun testo e' stato inventato.
-- Claim dell'hero in `components/Hero.tsx` (`TODO(copy)`).
-- Loghi dei progetti: vedi `public/logos/README.md` (finche' mancano, monogramma).
-- Tagline in `data/projects.ts`: quelle attuali sono segnaposto.
-- Link contatti/social in `components/Footer.tsx`: gli `href` sono `#`.
-- Copia IT definitiva della lista progetti (la lista completa dei progetti non è
-  ancora stata fornita).
 
 ## Deploy
 

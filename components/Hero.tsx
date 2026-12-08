@@ -1,128 +1,66 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { countByStatus, totalProjects } from "@/data/projects";
+import { countByStatus, projects } from "@/data/projects";
 import { useLanguage } from "@/lib/i18n";
-import { EASE } from "@/lib/motion";
+
+function Plus({ className }: { className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={`absolute h-4 w-4 text-fg-subtle ${className}`}>
+      <path d="M8 0v16M0 8h16" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
 
 export function Hero() {
   const { t } = useLanguage();
-
-  const counters = [
-    { label: t.counterProjects, value: totalProjects },
-    { label: t.counterLive, value: countByStatus.live },
-    { label: t.counterBeta, value: countByStatus.beta },
-    { label: t.counterBuilding, value: countByStatus.building },
+  const stats = [
+    { label: t.statProjects, value: projects.length },
+    { label: t.statLive, value: countByStatus("live") },
+    { label: t.statBeta, value: countByStatus("beta") },
+    { label: t.statBuilding, value: countByStatus("building") },
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-vertex-border bg-vertex-bg">
-      {/* flat subtle grid decoration — no gradients */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className="relative mx-auto grid w-full max-w-5xl items-center gap-12 px-6 pb-16 pt-28 sm:pb-20 sm:pt-32 lg:grid-cols-[1.35fr_0.9fr] xl:max-w-6xl xl:gap-16 2xl:max-w-7xl">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-          }}
-        >
-          <motion.p
-            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-            className="inline-flex items-center gap-2 rounded-full border border-vertex-border bg-vertex-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-vertex-silverMuted"
+    <section className="relative border-b border-line">
+      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
+      <div className="relative px-6 pb-20 pt-24 text-center md:px-10 md:pb-28 md:pt-32">
+        <h1 className="mx-auto max-w-4xl text-balance text-[44px] font-semibold leading-[1.02] tracking-[-0.045em] text-fg sm:text-6xl md:text-[76px]">
+          {t.heroTitle}
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-fg-muted">
+          {t.heroSubtitle}
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#progetti"
+            className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-black transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" aria-hidden />
-            {t.heroBadge}
-          </motion.p>
-
-          <motion.h1
-            variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}
-            className="mt-5 text-[44px] font-bold tracking-tight text-vertex-highlight sm:text-6xl lg:text-[64px] leading-[0.9]"
+            {t.heroExplore}
+          </a>
+          <a
+            href="https://github.com/gabrieleforestieri0912-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center rounded-full border border-line-strong px-6 text-sm font-medium text-fg transition-colors hover:bg-ink-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
           >
-            {t.heroTitleA}
-            <br />
-            <span className="text-vertex-silverMuted">{t.heroTitleB}</span>
-          </motion.h1>
-
-          <motion.p
-            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-            className="mt-5 max-w-xl text-balance text-[17px] leading-relaxed text-vertex-silverMuted"
-          >
-            {t.heroSubtitle}
-          </motion.p>
-
-          <motion.dl
-            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-            className="mt-8 flex flex-wrap gap-6"
-          >
-            {counters.map((c) => (
-              <div key={c.label} className="rounded-xl border border-vertex-border bg-vertex-surface px-4 py-3 min-w-[92px]">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-vertex-silverMuted">{c.label}</dt>
-                <dd className="mt-1 text-xl font-bold tabular-nums text-vertex-highlight">{c.value}</dd>
-              </div>
-            ))}
-          </motion.dl>
-
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#projects"
-              className="inline-flex min-h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-            >
-              {t.heroExplore}
-            </a>
-            <a
-              href="#about"
-              className="inline-flex min-h-11 items-center rounded-full border border-vertex-border bg-vertex-surface px-6 text-sm font-medium text-vertex-silver transition-colors hover:border-vertex-border-strong hover:text-vertex-highlight"
-            >
-              {t.heroAbout}
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: EASE, delay: 0.25 } }}
-          className="relative mx-auto w-full max-w-[320px] lg:max-w-none"
-        >
-          <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative">
-            <div className="relative rounded-[28px] border border-vertex-border bg-vertex-surface p-6 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
-              <Image
-                src="/vertex.png"
-                alt="Logo Vertex"
-                width={320}
-                height={320}
-                priority
-                className="mx-auto w-full max-w-[180px] lg:max-w-[200px] object-contain"
-              />
-              <div className="mt-6 flex items-center justify-center gap-2 text-xs text-vertex-silverMuted">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse-dot" />
-                {t.heroUpdated(totalProjects)}
-              </div>
-            </div>
-            {/* floating mini cards hint */}
-            <div className="absolute -left-4 top-6 hidden rounded-xl border border-vertex-border bg-vertex-bgRaised px-3 py-2 shadow-xl sm:flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#3B82F6]" /> <span className="text-xs font-medium text-vertex-highlight">CaptionBoost</span>
-            </div>
-            <div className="absolute -right-3 bottom-8 hidden rounded-xl border border-vertex-border bg-vertex-bgRaised px-3 py-2 shadow-xl sm:flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#EF4444]" /> <span className="text-xs font-medium text-vertex-highlight">Maxthenics</span>
-            </div>
-          </motion.div>
-        </motion.div>
+            {t.heroGithub}
+          </a>
+        </div>
       </div>
+
+      <dl className="relative grid grid-cols-2 border-t border-line md:grid-cols-4">
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`px-6 py-6 md:px-10 ${i % 2 === 1 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
+          >
+            <dt className="text-sm text-fg-muted">{s.label}</dt>
+            <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-fg">{s.value}</dd>
+          </div>
+        ))}
+        <Plus className="-left-2 -top-2" />
+        <Plus className="-right-2 -top-2" />
+      </dl>
     </section>
   );
 }

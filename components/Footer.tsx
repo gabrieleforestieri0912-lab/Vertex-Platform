@@ -1,96 +1,30 @@
-"use client";
-
 import Image from "next/image";
-import { Container } from "@/components/ui/Container";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { useLanguage } from "@/lib/i18n";
 
-/**
- * Link essenziali GIÀ presenti nel sito — nessun link nuovo inventato:
- * - Sezioni: stessi anchor della navbar (#projects, #about).
- * - Contatti: email presa dai commit pubblici dei repo (il campo email del
- *   profilo GitHub è vuoto) e profilo GitHub owner del sito. Cambiali qui
- *   se vuoi usarne altri.
- */
+const contacts = [
+  { label: "Email", href: "mailto:gabrieleforestieri0912@gmail.com" },
+  { label: "GitHub", href: "https://github.com/gabrieleforestieri0912-lab" },
+];
+
 export function Footer() {
-  const { t } = useLanguage();
-
-  const sectionLinks = [
-    { label: t.navProjects, href: "#projects" },
-    { label: t.navAbout, href: "#about" },
-  ];
-
-  const contactLinks = [
-    { label: "Email", href: "mailto:gabrieleforestieri0912@gmail.com" },
-    { label: "GitHub", href: "https://github.com/gabrieleforestieri0912-lab" },
-  ];
-
   return (
-    <footer className="border-t border-vertex-border">
-      <div aria-hidden className="h-px w-full bg-vertex-border" />
-
-      <Container className="py-12">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          {/* Wordmark Vertex: stesso trattamento della navbar/hero (blend
-              screen sul fondo scuro) + riflesso metallico (.text-metal). */}
-          <div>
+    <footer className="flex flex-col gap-4 px-6 py-8 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between md:px-10">
+      <div className="flex items-center gap-2.5">
+        <Image src="/vertex.png" alt="" width={20} height={20} className="rounded" />
+        <span>&copy; {new Date().getFullYear()} Vertex</span>
+      </div>
+      <ul className="flex gap-5">
+        {contacts.map((c) => (
+          <li key={c.href}>
             <a
-              href="#"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:ring-offset-2 focus-visible:ring-offset-vertex-bg"
+              href={c.href}
+              {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="transition-colors hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg"
             >
-              <Image src="/vertex.png" alt="" width={24} height={24} className="rounded-md" />
-              <span className="text-sm font-bold tracking-tight text-vertex-highlight">Vertex</span>
+              {c.label}
             </a>
-            <p className="mt-2 text-xs text-vertex-silverMuted">
-              {t.footerRights(new Date().getFullYear())}
-            </p>
-            <div className="mt-4">
-              <LanguageSwitcher />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:gap-16">
-            <FooterGroup title={t.footerSections} links={sectionLinks} />
-            <FooterGroup title={t.footerContacts} links={contactLinks} />
-          </div>
-        </div>
-      </Container>
+          </li>
+        ))}
+      </ul>
     </footer>
-  );
-}
-
-function FooterGroup({
-  title,
-  links,
-}: {
-  title: string;
-  links: { label: string; href: string }[];
-}) {
-  return (
-    <div>
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-vertex-silverMuted">
-        {title}
-      </h2>
-      <nav aria-label={title}>
-        <ul className="mt-2 flex flex-col">
-          {links.map((link) => {
-            const isExternal = link.href.startsWith("http");
-            return (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...(isExternal
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="inline-flex min-h-11 items-center text-sm text-vertex-silverMuted transition-colors duration-200 ease-out hover:text-vertex-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft motion-reduce:transition-none"
-                >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </div>
   );
 }

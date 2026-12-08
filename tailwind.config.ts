@@ -1,38 +1,36 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./lib/**/*.{ts,tsx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        vertex: {
-          bg: "#0A0A0A",
-          bgRaised: "#111113",
-          surface: "#141416",
-          surfaceElevated: "#1A1A1E",
-          border: "#262628",
-          silver: "#C8C8CC",
-          silverMuted: "#8A8A90",
-          steel: "#5A5A5A",
-          highlight: "#F2F2F3",
+        /* Palette in stile Vercel/Geist: nero, grigi neutri, bordi al 10%. */
+        ink: {
+          DEFAULT: "#000000",
+          100: "#0A0A0A",
+          200: "#111111",
+          300: "#1A1A1A",
         },
-        accent: {
-          DEFAULT: "#7C5CFC",
-          soft: "#A78BFA",
-          deep: "#6D28D9",
+        fg: {
+          DEFAULT: "#EDEDED",
+          muted: "#A1A1A1",
+          subtle: "#707070",
+        },
+        line: "rgba(255,255,255,0.10)",
+        "line-strong": "rgba(255,255,255,0.18)",
+        state: {
+          live: "#45DE7A",
+          beta: "#52A8FF",
+          building: "#FFB224",
         },
       },
-      borderRadius: {
-        card: "16px",
+      fontFamily: {
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
     },
   },
-  safelist: [],
   plugins: [],
 };
 export default config;
