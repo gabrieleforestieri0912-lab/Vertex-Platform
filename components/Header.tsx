@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n";
 
 export function Header() {
@@ -28,9 +27,6 @@ export function Header() {
               {l.label}
             </a>
           ))}
-          <div className="ml-1">
-            <LanguageSwitcher />
-          </div>
           <a
             href="https://github.com/gabrieleforestieri0912-lab"
             target="_blank"

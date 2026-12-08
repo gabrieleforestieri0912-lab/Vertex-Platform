@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -13,19 +12,11 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/lib/types";
 
 export type Locale = "it" | "en";
 
-const STORAGE_KEY = "vertex-locale";
-
 /** Timezone che consideriamo Italia: chi accede da qui vede l'italiano. */
 const ITALY_TIMEZONES = new Set(["Europe/Rome", "Europe/Vatican", "Europe/San_Marino"]);
 
 function detectInitialLocale(): Locale {
   if (typeof window === "undefined") return "it";
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "it" || stored === "en") return stored;
-  } catch {
-    /* storage non disponibile: si prosegue con l'auto-detect */
-  }
   const navLang = window.navigator?.language || "";
   const isItalianLang = navLang.toLowerCase().startsWith("it");
   let timeZone = "";
@@ -69,11 +60,6 @@ const dict = {
       "Chiudere le app mobile in Flutter: Videospot, Macrox e OmniHabit.",
     ],
     aboutStackTitle: "Stack",
-    langLabel: "Lingua",
-    langItalian: "Italiano",
-    langEnglish: "English",
-    switchToEnglish: "Passa all'inglese",
-    switchToItalian: "Passa all'italiano",
   },
   en: {
     navMain: "Main",
@@ -104,11 +90,6 @@ const dict = {
       "Shipping the Flutter mobile apps: Videospot, Macrox and OmniHabit.",
     ],
     aboutStackTitle: "Stack",
-    langLabel: "Language",
-    langItalian: "Italiano",
-    langEnglish: "English",
-    switchToEnglish: "Switch to English",
-    switchToItalian: "Switch to Italian",
   },
 };
 
@@ -142,38 +123,24 @@ export function getProjectTagline(project: Project, locale: Locale) {
 interface LanguageContextValue {
   locale: Locale;
   t: Strings;
-  setLocale: (locale: Locale) => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
   locale: "it",
   t: dict.it,
-  setLocale: () => {},
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("it");
-  const [ready, setReady] = useState(false);
+  const [locale, setLocale] = useState<Locale>("it");
 
-  // Auto-detect da lingua del browser + fuso orario al primo mount.
+  // La lingua dipende solo da dove si accede: lingua del browser + fuso orario.
   useEffect(() => {
-    setLocaleState(detectInitialLocale());
-    setReady(true);
+    const detected = detectInitialLocale();
+    setLocale(detected);
+    document.documentElement.lang = detected;
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    document.documentElement.lang = locale;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, locale);
-    } catch {
-      /* storage non disponibile */
-    }
-  }, [locale, ready]);
-
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
-
-  const value = useMemo(() => ({ locale, t: dict[locale], setLocale }), [locale, setLocale]);
+  const value = useMemo(() => ({ locale, t: dict[locale] }), [locale]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
